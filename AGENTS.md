@@ -1,6 +1,6 @@
 # Invox engineering rules
 
-Read this file before changing the repository. Read the [QA guide](docs/engineering/quality-assurance.md) and any nested `AGENTS.md` files that apply to the paths you touch. Keep area-specific rules close to their code and shared rules here.
+Read this file before changing the repository. Follow the [QA guide](docs/engineering/quality-assurance.md) and any nested `AGENTS.md` files that apply to the paths you touch. Use nested guidance to add area-specific requirements. The shared rules apply throughout the repository.
 
 ## Before editing
 
@@ -23,17 +23,17 @@ Read this file before changing the repository. Read the [QA guide](docs/engineer
 - **Open/closed.** Preserve stable contracts when adding variants. Add an extension point when real variation calls for one.
 - **Liskov substitution.** Every implementation must honor the shared contract, including input expectations, outputs, side effects, and error behavior.
 - **Interface segregation.** Expose operations that callers need through small, coherent interfaces. Keep implementation details private.
-- **Dependency inversion.** Put dependencies on I/O and external systems behind explicit boundaries where the application needs to isolate policy, substitute an implementation, or test failure behavior.
+- **Dependency inversion.** When application policy depends on I/O or an external system, let the policy define the contract it needs. Keep integration details in adapters that implement that contract.
 
 For cross-module changes, identify the owner of the behavior and keep dependency direction clear. Integrate through public contracts and resolve dependency cycles before merge. Check compatibility for existing callers and stored data when a contract or schema changes.
 
 ## Keep the repo navigable and runnable
 
 - Follow the conventions of the area you change. Keep directory, file, and symbol names searchable. Place new code, tests, and documentation where a developer would look for them first.
-- As the codebase grows, keep a discoverable map of top-level modules, their responsibilities, and their entry points. Update it when those boundaries move.
-- Document setup, prerequisites, validation commands, and local workflows in one canonical place as they are introduced. Use the same commands locally and in CI wherever practical. Make failures actionable by showing what failed and where to look.
+- As modules are added, link a map of their responsibilities and public entry points from the README. Update it when those boundaries move.
+- Document setup, prerequisites, validation commands, and local workflows as they are introduced. Link to the canonical instructions from the README. Use the same commands locally and in CI wherever practical. Make failures actionable by showing what failed and where to look.
 - Update affected docs in the same change as behavior, public contracts, configuration, or workflows. Keep a short decision record for architectural choices with lasting cross-module impact. Record the rationale and consequences.
-- Review generated and hand-written changes to the same standard. Read the affected path as someone new to the area would. Clarify the names, flow, or docs wherever the behavior is hard to trace.
+- Read the changed code as someone new to the area would. Clarify the names, flow, or docs wherever the behavior is hard to trace. For generated files, change the source of truth and verify the resulting output.
 
 ## Work through Git
 
@@ -42,7 +42,7 @@ For cross-module changes, identify the owner of the behavior and keep dependency
 - Use Conventional Commits for commit subjects and squash merge titles. Write `type(scope): summary` with an optional scope and a short imperative summary. For example, `fix(billing): preserve invoice totals`.
 - Use `feat` for a new capability, `fix` for a bug fix, `docs` for documentation, `refactor` for internal code changes that preserve behavior, `test` for test-only changes, `build` for build or dependency changes, `ci` for pipeline changes, and `chore` for other maintenance. Mark breaking changes with `!` before the colon or a `BREAKING CHANGE:` footer. Explain the impact and any migration steps.
 - Preserve other contributors' work and shared history. Coordinate before rewriting published history. Integrate concurrent changes with the repository's established merge or rebase workflow, then rerun affected checks.
-- Use a pull request to integrate changes into `main`. Summarize the purpose, relevant compatibility or rollout details, and QA evidence. Before merging, resolve review findings, get approval from someone who did not author the change, and verify that applicable checks pass on the final revision.
+- Use a pull request to integrate changes into `main`. Summarize the purpose, relevant compatibility or rollout details, and QA evidence. Before merging, resolve review findings, have a reviewer who did not author the change approve the final diff, and verify that applicable checks pass on that revision.
 
 ## Definition of done
 
