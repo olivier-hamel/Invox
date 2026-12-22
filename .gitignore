@@ -1,0 +1,11 @@
+.venv/
+.cache/
+.ruff_cache/
+.mypy_cache/
+__pycache__/
+*.py[cod]
+*.safetensors
+*.faiss
+/gallery/
+/catalog.json
+/garment.jpg
