@@ -78,6 +78,11 @@ class RetrievalIntegration(unittest.TestCase):
         self.gallery.symlink_to(self.gallery)
         self.query_error(self.png, "invalid_gallery")
 
+    def test_cli_rejects_truncated_exif(self) -> None:
+        self.build([])
+        Image.new("RGB", (8, 8)).save(self.png, "PNG", exif=b"II*\x00")
+        self.query_error(self.png, "invalid_image")
+
     def test_cli_empty_and_errors(self) -> None:
         self.query_error(self.png, "invalid_gallery")
         self.build([])

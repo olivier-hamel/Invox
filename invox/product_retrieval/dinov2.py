@@ -1,5 +1,6 @@
 """Shared JPEG/PNG to DINOv2 Small embedding pipeline."""
 
+import struct
 from array import array
 from functools import cached_property
 from io import BytesIO
@@ -39,7 +40,13 @@ def _crop(image_bytes: bytes) -> Image.Image:
             resized = image.resize((width, height), Image.Resampling.BICUBIC)
             x, y = (width - CROP_SIZE) // 2, (height - CROP_SIZE) // 2
             return resized.crop((x, y, x + CROP_SIZE, y + CROP_SIZE))
-    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+    except (
+        OSError,
+        ValueError,
+        SyntaxError,
+        struct.error,
+        Image.DecompressionBombError,
+    ) as exc:
         raise RetrievalError(
             "invalid_image", "Expected a readable still JPEG or PNG within the pixel limit."
         ) from exc
