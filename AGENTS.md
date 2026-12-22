@@ -37,8 +37,10 @@ For cross-module changes, identify the owner of the behavior and keep dependency
 
 ## Work through Git
 
-- Keep `main` for reviewed integrations. Start new work on a descriptive branch from up-to-date `main`. Continue on the current task branch when extending an existing change.
-- Keep each change focused. Stage intended files explicitly, review the staged diff, and write cohesive commits with imperative subjects. Keep credentials, private data, and local artifacts out of Git.
+- Keep `main` for reviewed integrations. Start new work from up-to-date `main` on a descriptive branch with the `feature/` prefix. Continue on the current task branch when extending an existing change.
+- Keep each change focused. Stage intended files explicitly and review the staged diff. Keep credentials, private data, and local artifacts out of Git.
+- Use Conventional Commits for commit subjects and squash merge titles. Write `type(scope): summary` with an optional scope and a short imperative summary. For example, `fix(billing): preserve invoice totals`.
+- Use `feat` for a new capability, `fix` for a bug fix, `docs` for documentation, `refactor` for internal code changes that preserve behavior, `test` for test-only changes, `build` for build or dependency changes, `ci` for pipeline changes, and `chore` for other maintenance. Mark breaking changes with `!` before the colon or a `BREAKING CHANGE:` footer. Explain the impact and any migration steps.
 - Preserve other contributors' work and shared history. Coordinate before rewriting published history. Integrate concurrent changes with the repository's established merge or rebase workflow, then rerun affected checks.
 - Use a pull request to integrate changes into `main`. Summarize the purpose, relevant compatibility or rollout details, and QA evidence. Before merging, resolve review findings, get approval from someone who did not author the change, and verify that applicable checks pass on the final revision.
 
