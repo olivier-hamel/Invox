@@ -61,4 +61,5 @@ Authors and reviewers apply this checklist to the changed code before approval.
 
 ## Stack-specific rules
 
-No stack has been adopted yet. Link each technology's QA rules here as part of the adoption process.
+- [Python CPU checks](python.md)
+- [DINOv2 and FAISS CPU checks](retrieval.md)
