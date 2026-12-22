@@ -6,7 +6,7 @@ Read this file before changing the repository. Follow the [QA guide](docs/engine
 
 - Run `git status --short --branch` and inspect the affected code, tests, documentation, and callers. Preserve unrelated work already in the tree.
 - Identify the behavior the change must deliver, the contracts it must preserve, and the checks that will show both. Find the existing owner of each behavior before adding code.
-- Write the [stack-specific QA rules](docs/engineering/quality-assurance.md#before-adopting-a-technology) before introducing a new language, framework, runtime, or other foundational tool.
+- When a change requires a technology new to Invox, pause the work that depends on it. Follow the [stack-specific QA process](docs/engineering/quality-assurance.md#before-adopting-a-technology) to write the rules and have them independently reviewed before scaffolding or implementation. Apply the process even when the need becomes clear partway through a change.
 
 ## Make code easy to read
 

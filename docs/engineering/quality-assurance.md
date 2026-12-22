@@ -13,7 +13,16 @@ Add a Markdown file for the technology in this directory and link it in [Stack-s
 - Testing conventions and required coverage for the technology's risks. Identify the boundaries to exercise, which dependencies are real or simulated, and any required upgrade or compatibility checks.
 - How to reproduce failures locally. Describe fixtures, environment variables, service dependencies, and common causes of failure. Use safe example values.
 
-The rules, implementation, and CI can land in the same pull request. Before merging it, verify the documented setup and commands from a clean checkout and configure the required CI checks. Give normally expected checks that do not apply a brief rationale in the technology's rules.
+Give normally expected checks that do not apply a brief rationale in the technology's rules.
+
+### Review each adoption
+
+1. Ask a read-only sub-agent to independently review the draft against the affected paths, the technology's risks, and this guide. Have it look for missing checks, gaps in failure or compatibility coverage, and steps a new contributor could not reproduce. If sub-agent delegation is unavailable, get the same review from an independent reviewer.
+2. Resolve the findings and have the reviewer recheck the revised rules before scaffolding or implementation.
+3. Once the initial setup exists, verify the documented setup and commands from a clean checkout and configure the required CI checks.
+4. Before merging, have the reviewer check the final adoption diff and verification results against the rules. Resolve and recheck any further findings. Record the findings, resolutions, and verification results in the adoption pull request or handoff.
+
+The rules, implementation, and CI can land in the same pull request once these steps are complete.
 
 ## Checks before merge
 
