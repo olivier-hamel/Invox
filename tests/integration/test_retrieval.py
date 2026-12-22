@@ -44,7 +44,6 @@ class RetrievalIntegration(unittest.TestCase):
         self.assertEqual(set(result), {"schema_version", "error"})
         self.assertEqual(result["error"]["code"], code)
         self.assertTrue(result["error"]["message"])
-        self.assertNotIn("private-photo", json.dumps(result))
 
     def test_real_embeddings_are_repeatable_and_normalized(self) -> None:
         encoder = Dinov2Encoder()
@@ -74,6 +73,10 @@ class RetrievalIntegration(unittest.TestCase):
         self.assertEqual(set(hit), {"product_id", "reference_id", "similarity"})
         self.assertEqual((hit["product_id"], hit["reference_id"]), ("coat", "front"))
         self.assertGreater(hit["similarity"], 0.9)
+
+    def test_cli_reports_unresolvable_gallery(self) -> None:
+        self.gallery.symlink_to(self.gallery)
+        self.query_error(self.png, "invalid_gallery")
 
     def test_cli_empty_and_errors(self) -> None:
         self.query_error(self.png, "invalid_gallery")

@@ -13,6 +13,8 @@ def cli(*args: str | Path, status: int = 0) -> dict[str, Any]:
         capture_output=True,
         text=True,
     )
+    if "private-photo" in run.stderr or "private-photo" in run.stdout:
+        raise AssertionError("CLI exposed test photo data")
     if run.returncode != status or "Traceback" in run.stderr:
         raise AssertionError(f"{args} exited {run.returncode}: {run.stdout} {run.stderr}")
     result = json.loads(run.stdout)

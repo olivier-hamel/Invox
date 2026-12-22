@@ -59,7 +59,7 @@ def load_gallery(gallery: Path) -> Retriever:
     try:
         root = gallery.resolve()
         return _validate_snapshot(root, (root / MANIFEST).read_bytes())
-    except (OSError, ValueError, RecursionError) as exc:
+    except (OSError, ValueError, RuntimeError) as exc:
         raise RetrievalError(
             "invalid_gallery", "Cannot read gallery manifest, index or photos."
         ) from exc
