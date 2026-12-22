@@ -20,7 +20,7 @@ Read this file before changing the repository. Read the [QA guide](docs/engineer
 ## Apply SOLID at real boundaries
 
 - **Single responsibility.** Give a module one coherent purpose and a clear reason to change. Keep business rules, orchestration, and delivery concerns distinct where their responsibilities differ.
-- **Open/closed.** Add extension points around demonstrated variation. Use ordinary edits for changes to stable behavior.
+- **Open/closed.** Preserve stable contracts when adding variants. Add an extension point when real variation calls for one.
 - **Liskov substitution.** Every implementation must honor the shared contract, including input expectations, outputs, side effects, and error behavior.
 - **Interface segregation.** Expose operations that callers need through small, coherent interfaces. Keep implementation details private.
 - **Dependency inversion.** Put dependencies on I/O and external systems behind explicit boundaries where the application needs to isolate policy, substitute an implementation, or test failure behavior.
@@ -40,10 +40,10 @@ For cross-module changes, identify the owner of the behavior and keep dependency
 - Keep `main` for reviewed integrations. Start new work on a descriptive branch from up-to-date `main`. Continue on the current task branch when extending an existing change.
 - Keep each change focused. Stage intended files explicitly, review the staged diff, and write cohesive commits with imperative subjects. Keep credentials, private data, and local artifacts out of Git.
 - Preserve other contributors' work and shared history. Coordinate before rewriting published history. Integrate concurrent changes with the repository's established merge or rebase workflow, then rerun affected checks.
-- Use a pull request to integrate changes into `main`. Summarize the purpose, relevant compatibility or rollout details, and QA evidence. Require independent review and passing applicable checks before merge.
+- Use a pull request to integrate changes into `main`. Summarize the purpose, relevant compatibility or rollout details, and QA evidence. Before merging, resolve review findings, get approval from someone who did not author the change, and verify that applicable checks pass on the final revision.
 
 ## Definition of done
 
 - The change meets the acceptance criteria through the affected entry points, and existing behavior has been checked where it matters.
-- Ownership, naming, control flow, and failures are easy to follow. Docs and tests describe the behavior the code actually implements.
+- A reviewer can trace each changed behavior from its entry point to the rule that owns it, including side effects and failures. Docs and tests describe the behavior the code actually implements.
 - The final diff contains only intended changes. The [applicable QA gates](docs/engineering/quality-assurance.md#checks-before-merge) have passed. The handoff records the checks run, outcomes, and any outstanding blockers.

@@ -9,7 +9,7 @@ Document stack-specific QA rules before adding project code, dependencies, confi
 Add a Markdown file for the technology in this directory, link it in [Stack-specific rules](#stack-specific-rules), and put the rules in place before implementation. For an existing technology with new QA requirements, update its rules before adopting the change. Cover all of the following in each file.
 
 - Supported versions, affected paths, and the prerequisites for a clean checkout.
-- Exact commands, working directories, and test setup for each applicable gate. Specify when each gate runs, what passing means, and where it runs in CI.
+- Exact commands, working directories, and test setup for automated gates. Give steps and expected results for manual gates. For each gate, state when it applies and where to record the result. Name the CI job and trigger for CI gates.
 - Testing conventions and required coverage for the technology's risks. Identify the boundaries to exercise, which dependencies are real or simulated, and any required upgrade or compatibility checks.
 - How to reproduce failures locally. Describe fixtures, environment variables, service dependencies, and common causes of failure. Use safe example values.
 
@@ -21,15 +21,15 @@ Choose verification based on the change and its callers. For a multi-module chan
 
 | Change or risk | Required verification |
 | --- | --- |
-| Every change | Review the final diff against the task. Run `git diff --check` for unstaged changes and `git diff --cached --check` for staged changes. Check for unintended edits, sensitive data, and accidental generated artifacts. |
-| Documentation and instructions | Check changed links and heading anchors. Check paths and examples against the repo. Run runnable commands or the documented docs checks when applicable. |
+| Every change | Review the final diff against the task for unintended edits, sensitive data, and accidental generated artifacts. Check whitespace in the working tree with `git diff --check`, in the index with `git diff --cached --check`, and in the committed PR diff with `git diff --check origin/main...HEAD` after fetching `origin`. |
+| Documentation and instructions | Check changed links and heading anchors. Check paths and examples against the repo. Verify changed commands and run any applicable documentation checks. |
 | Code, configuration, or dependencies | Run applicable formatter checks, lint, static analysis, builds, and tests defined by the affected stack. Exercise the entry point that consumes the change. For dependency changes, verify reproducible setup and the affected integrations. |
 | New or changed behavior | Add or update tests for the contract. Exercise the normal path, boundary cases, and relevant failures. Use a regression test for a bug fix and verify it catches the original failure when practical. |
 | Contracts, storage, or migrations | Check affected callers and representative existing data. For migrations, verify the upgrade path, expected data changes, and rollback or recovery on representative data. |
 | Concurrency or external side effects | Verify retries, partial failures, and overlapping operations where relevant. Check that failures preserve invariants and avoid unintended duplicate effects. |
 | Sensitive boundaries or performance-critical paths | For auth, access control, or sensitive data, verify allowed and rejected behavior and inspect logging or storage for unexpected exposure. For expected performance impact, check representative workloads against a baseline or stated budget. |
 
-When a runtime path has no automated coverage, use a reproducible manual check with inputs, steps, and expected outcomes. Run all applicable required automated gates as well.
+For behavior that needs manual verification, record the inputs, steps, and expected outcomes alongside the automated results.
 
 ## Test quality and evidence
 
