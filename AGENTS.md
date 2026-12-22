@@ -10,12 +10,13 @@ Read this file before changing the repository. Follow the [QA guide](docs/engine
 
 ## Make code easy to read
 
-- Use names that express domain intent. Use consistent terms for the same concept and make units, optional values, and side effects evident where they matter.
+- Name files, functions, and values for what they own, do, or represent. Use consistent domain terms. Make units, optional values, and side effects evident at call sites. Names such as `paymentTimeoutMs` and `markInvoicePaid` show the unit or the state change.
 - Put the main path in a predictable order. Keep branching and nesting shallow, and make failure paths explicit. A reader should be able to trace an entry point from input to outcome without chasing layers that only forward calls.
-- Keep related behavior together. Extract a function or module when its name can express a distinct responsibility, policy, or side effect. Keep helpers near their callers until they have a clear reason to be shared.
+- Keep files and functions short and focused. Keep related logic together, split files that mix responsibilities, and extract functions when a name can describe a complete step or policy. Follow any file size, function size, and complexity limits in the area's stack rules.
+- Use named constants for fixed thresholds, timeouts, conversion factors, and other literals that encode policy. Keep constants close to the behavior that owns them and include units where relevant. Put deployment-specific values in validated configuration.
 - Give each business rule one authoritative implementation. Reuse an existing owner when the behavior is the same, and keep similar code separate when it represents independent policies.
 - Explain why a surprising decision exists and which invariant a future edit must preserve. Update comments when the code they describe changes.
-- Resolve speculative abstractions, unused code, placeholders, and silent failure paths before handing off. Prefer the smallest complete change that meets the acceptance criteria and works through the normal entry points.
+- Resolve speculative abstractions, unused code, temporary debugging output, placeholders, and silent failure paths before handing off. Prefer the smallest complete change that meets the acceptance criteria and works through the normal entry points.
 
 ## Apply SOLID at real boundaries
 
@@ -27,10 +28,14 @@ Read this file before changing the repository. Follow the [QA guide](docs/engine
 
 For cross-module changes, identify the owner of the behavior and keep dependency direction clear. Integrate through public contracts and resolve dependency cycles before merge. Check compatibility for existing callers and stored data when a contract or schema changes.
 
-## Keep the repo navigable and runnable
+## Organize the repository
 
-- Follow the conventions of the area you change. Keep directory, file, and symbol names searchable. Place new code, tests, and documentation where a developer would look for them first.
-- As modules are added, link a map of their responsibilities and public entry points from the README. Update it when those boundaries move.
+- Group code by feature or domain within the stack's directory conventions. Put new behavior in the module that owns it and name directories after their responsibility.
+- Keep module-specific helpers close to their callers. Put tests alongside the code they cover or mirror the module structure in the test tree, following the stack's convention. Share code through a clearly named module with an owner and a public contract when callers need the same behavior.
+- Link a map of module responsibilities and public entry points from the README as modules are added. Update it when those boundaries move.
+
+## Maintain documentation and workflows
+
 - Document setup, prerequisites, validation commands, and local workflows as they are introduced. Link to the canonical instructions from the README. Use the same commands locally and in CI wherever practical. Make failures actionable by showing what failed and where to look.
 - Update affected docs in the same change as behavior, public contracts, configuration, or workflows. Keep a short decision record for architectural choices with lasting cross-module impact. Record the rationale and consequences.
 - Read the changed code as someone new to the area would. Clarify the names, flow, or docs wherever the behavior is hard to trace. For generated files, change the source of truth and verify the resulting output.

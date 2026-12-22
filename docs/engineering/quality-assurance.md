@@ -33,6 +33,7 @@ Choose verification based on the change and its callers. For a multi-module chan
 | Every change | Review the final diff against the task for unintended edits, sensitive data, and accidental generated artifacts. Check whitespace in the working tree with `git diff --check`, in the index with `git diff --cached --check`, and in the committed PR diff with `git diff --check origin/main...HEAD` after fetching `origin`. |
 | Every pull request to `main` | Check the source branch shown on the PR and every introduced commit subject against [Git conventions](../../AGENTS.md#work-through-git). Use `git branch --show-current` before pushing and `git log --format=%s origin/main..HEAD` from the checked-out PR branch. Verify the final commit title when using squash merge. |
 | Documentation and instructions | Check changed links and heading anchors. Check paths and examples against the repo. Verify changed commands and run any applicable documentation checks. |
+| Hand-written code | Complete the [code quality review](#code-quality-review) for the changed code and its callers. |
 | Code, configuration, or dependencies | Run applicable formatter checks, lint, static analysis, builds, and tests defined by the affected stack. Exercise the entry point that consumes the change. For dependency changes, verify reproducible setup and the affected integrations. |
 | New or changed behavior | Add or update tests for the contract. Exercise the normal path, boundary cases, and relevant failures. Use a regression test for a bug fix and verify it catches the original failure when practical. For interchangeable implementations, exercise the shared contract against each affected implementation. |
 | Contracts, storage, or migrations | Check affected callers and any relevant existing data. For migrations, verify the upgrade path, expected data changes, and rollback or recovery. For staged rollouts, test the versions that may coexist and document recovery for irreversible steps. |
@@ -41,6 +42,15 @@ Choose verification based on the change and its callers. For a multi-module chan
 | Sensitive boundaries or performance-critical paths | For auth, access control, or sensitive data, verify allowed and rejected behavior and inspect logging or storage for unexpected exposure. For expected performance impact, check representative workloads against a baseline or stated budget. |
 
 For behavior that needs manual verification, record the inputs, steps, and expected outcomes alongside the automated results.
+
+### Code quality review
+
+Authors and reviewers apply this checklist to the changed code before approval.
+
+- **Focus.** Can you summarize a new or expanded file's responsibility and a changed function's purpose in one sentence each? Check for mixed responsibilities, deeply nested branches, and wrappers without a clear purpose. Apply any documented size or complexity limits for the stack.
+- **Names and values.** Can you tell what files, functions, and values mean from their names and call sites? Check that fixed policy values use named constants, units are explicit, and deployment-specific values come from validated configuration.
+- **Placement and ownership.** Can you find the behavior and its tests from the feature or module? Check that each business rule has one owner, callers use public interfaces across module boundaries, and shared code has a clear owner.
+- **Traceability and cleanup.** Follow the normal and failure paths through affected callers. Check that comments explain decisions or invariants, errors are handled explicitly, and the diff is clear of unused code, temporary logs, and placeholders.
 
 ## Test quality and evidence
 
